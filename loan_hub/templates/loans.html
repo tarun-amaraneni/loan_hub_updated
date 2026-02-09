@@ -188,6 +188,59 @@
     background-color: #bd2130;
 }
 
+
+/* ---------- Action Buttons Row ---------- */
+.action-buttons {
+    display: flex;
+    gap: 8px;               /* space between icons */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Icon-only buttons */
+.save-btn,
+.view-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin: 0;              /* REMOVE spacing issues */
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+/* Remove old margin */
+.save-btn,
+.view-btn {
+    margin-left: 0 !important;
+}
+
+
+/* Reduce space between date text and calendar icon */
+input[type="date"] {
+    padding-right: 6px;   /* default is usually 12–16px */
+}
+
+/* Chrome / Edge / Safari */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    margin-left: 2px;     /* pulls icon closer */
+    padding: 0;
+}
+
+/* Optional: make icon slightly smaller */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    transform: scale(0.9);
+}
+input[type="date"] {
+    padding-right: 4px;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    margin-left: 0;
+}
+
 </style>
 
 
@@ -242,34 +295,30 @@
                             class="editable receipt-date"
                             value="{% now 'Y-m-d' %}">
                     </td>
-
-                    <!-- <td>
-                        {% if item.loan %}
-                        <button type="button" class="save-btn" data-loan-id="{{ item.loan.id }}">Save</button>
-                        <button class="view-btn">
-                            <a href="{% url 'mtl_collection' item.loan.id %}" style="text-decoration: none; color: white;">View</a>
-                        </button>
-                        {% endif %}
-                    </td> -->
-
-
-                    <td>
+<td>
     {% if item.loan %}
-        <button type="button" class="save-btn" data-loan-id="{{ item.loan.id }}">Save</button>
+    <div class="action-buttons">
 
-        <a href="{% url 'edit_loan' item.loan.id %}">
-            <button type="button" class="view-btn edit-btn">Edit</button>
+        <button type="button"
+                class="save-btn"
+                data-loan-id="{{ item.loan.id }}"
+                title="Save">
+            <i class="fas fa-save"></i>
+        </button>
+
+        <a href="{% url 'edit_loan' item.loan.id %}" title="Edit">
+            <button type="button" class="view-btn edit-btn">
+                <i class="fas fa-pen"></i>
+            </button>
         </a>
 
-        <!-- <button type="button"
-                class="view-btn delete-btn"
-                data-loan-id="{{ item.loan.id }}">
-            Delete
-        </button> -->
-
-        <a href="{% url 'mtl_collection' item.loan.id %}">
-            <button type="button" class="view-btn">View</button>
+        <a href="{% url 'mtl_collection' item.loan.id %}" title="View">
+            <button type="button" class="view-btn">
+                <i class="fas fa-eye"></i>
+            </button>
         </a>
+
+    </div>
     {% endif %}
 </td>
 

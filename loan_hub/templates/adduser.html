@@ -46,114 +46,100 @@
 <style>
 /* ---------- Form Container ---------- */
 .content {
-    max-width: 500px;
+    max-width: 420px;
     margin: 40px auto;
-    background-color: #ffffff;
-    padding: 30px 40px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
 }
 
 /* ---------- Heading ---------- */
 .content h2 {
     text-align: center;
-    margin-bottom: 25px;
-    font-family: 'Inter', sans-serif;
-    font-size: 1.8rem;
-    color: #1e2a38;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #111827;
 }
 
 /* ---------- Form Groups ---------- */
 .form-group {
-    margin-bottom: 20px;
-    display: flex;
-    flex-direction: column;
+    margin-bottom: 15px;
 }
 
 /* ---------- Inputs ---------- */
 .input-box {
-    padding: 12px 15px;
-    font-size: 1rem;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    transition: all 0.2s ease;
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
     outline: none;
 }
+
 .input-box:focus {
-    border-color: #007bff;
-    box-shadow: 0 0 5px rgba(0,123,255,0.3);
+    border-color: #2563eb;
 }
 
 /* ---------- Textarea ---------- */
 .textarea-box {
     resize: vertical;
-    min-height: 80px;
+    min-height: 70px;
 }
 
 /* ---------- Submit Button ---------- */
 .submit-button {
     width: 100%;
-    padding: 12px 0;
-    background-color: #007bff;
+    padding: 10px 0;
+    background-color: #2563eb;
     color: white;
-    font-size: 1rem;
-    font-weight: 500;
+    font-size: 0.95rem;
     border: none;
-    border-radius: 8px;
+    border-radius: 6px;
     cursor: pointer;
-    transition: all 0.3s ease;
 }
+
 .submit-button:hover {
-    background-color: #0056b3;
-    transform: translateY(-2px);
+    background-color: #1e40af;
 }
 
-/* ---------- Alert Messages ---------- */
+/* ---------- Alerts ---------- */
 .alert {
-    padding: 10px 15px;
-    margin-bottom: 15px;
-    border-radius: 8px;
-    font-size: 0.9rem;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
 }
 
-.alert-success {
-    background-color: #d4edda;
-    color: #155724;
-}
-
+.alert-success { background: #e6f4ea; color: #1e4620; }
 .alert-error,
-.alert-danger {
-    background-color: #f8d7da;
-    color: #721c24;
-}
-
-.alert-warning {
-    background-color: #fff3cd;
-    color: #856404;
-}
-
-.alert-info {
-    background-color: #d1ecf1;
-    color: #0c5460;
-}
+.alert-danger { background: #fdecea; color: #611a15; }
 
 /* ---------- Error message ---------- */
 .error-message {
-    color: red;
-    font-size: 0.85rem;
+    color: #dc2626;
+    font-size: 0.75rem;
+    margin-top: 4px;
     display: none;
-    margin-top: 5px;
 }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 480px) {
+    .content {
+        margin: 20px;
+        padding: 20px;
+    }
+}
+
 </style>
 
 <script>
-// Client-side validation: Only Name is required
+// Client-side validation (unchanged)
 document.getElementById('add-user-form').addEventListener('submit', function(e) {
     let valid = true;
-
     const name = document.getElementById('name');
 
-    // Reset error messages
     document.getElementById('name-error').style.display = 'none';
 
     if (!name.value.trim()) {

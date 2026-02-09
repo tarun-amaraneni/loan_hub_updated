@@ -1,6 +1,29 @@
 {% extends 'base.html' %}
 {% block content %}
 <style>
+
+/* --- FORCE REMOVE BUTTON BORDERS --- */
+.save-btn,
+.view-btn,
+.edit-btn {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+/* Remove focus ring (Chrome/Edge/Firefox) */
+.save-btn:focus,
+.view-btn:focus,
+.edit-btn:focus,
+.save-btn:focus-visible,
+.view-btn:focus-visible,
+.edit-btn:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
 /* ---------- Styles ---------- */
 .error-message { color: red; display: none; }
 .save-btn, .view-btn {
@@ -45,6 +68,77 @@
 .delete-btn:hover {
     background-color: #bd2130;
 }
+
+.actions-cell {
+    display: flex;
+    gap: 6px;              /* space between buttons */
+    justify-content: center;
+    align-items: center;
+}
+
+.actions-cell a {
+    text-decoration: none;
+}
+
+
+/* ---------- Icon Action Buttons ---------- */
+.save-btn,
+.view-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+/* Colors already defined */
+.save-btn { background-color: #4CAF50; }
+.view-btn { background-color: #008CBA; }
+
+.edit-btn {
+    background-color: #ffc107;
+    color: #343a40;
+}
+
+/* Hover */
+.save-btn:hover { background-color: #45A049; }
+.view-btn:hover { background-color: #007BB5; }
+.edit-btn:hover { background-color: #e0a800; }
+
+/* Prevent icon click issues */
+.save-btn i,
+.view-btn i {
+    pointer-events: none;
+}
+
+
+/* Reduce space between date text and calendar icon */
+input[type="date"] {
+    padding-right: 6px;   /* default is usually 12–16px */
+}
+
+/* Chrome / Edge / Safari */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    margin-left: 2px;     /* pulls icon closer */
+    padding: 0;
+}
+
+/* Optional: make icon slightly smaller */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    transform: scale(0.9);
+}
+input[type="date"] {
+    padding-right: 4px;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    margin-left: 0;
+}
+
 </style>
 
 <div class="content">
@@ -136,17 +230,35 @@
                     <td>{% if item.loan %}<input name="bank2" class="editable" placeholder="Enter Amount">{% endif %}</td>
                     <td>{% if item.loan %}<input name="adj" class="editable" placeholder="Enter Amount">{% endif %}</td>
                     <td><input type="date" class="editable receipt-date" name="date" value="{% now 'Y-m-d' %}"></td>
-                    <td>
-                        {% if item.loan %}
-                        <button type="button" class="save-btn" data-loan-id="{{ item.loan.id }}">Save</button>
-                        <a href="{% url 'edit_loan' item.loan.id %}">
-            <button type="button" class="view-btn edit-btn">Edit</button>
-        </a>
-                        <button class="view-btn">
-                            <a href="{% url 'mtl_collection' item.loan.id %}" style="text-decoration: none; color: white;">View</a>
-                        </button>
-                        {% endif %}
-                    </td>
+<td>
+    {% if item.loan %}
+
+    <!-- SAVE -->
+    <button type="button"
+            class="save-btn"
+            data-loan-id="{{ item.loan.id }}"
+            title="Save">
+        <i class="fas fa-save"></i>
+    </button>
+
+    <!-- EDIT -->
+    <a href="{% url 'edit_loan' item.loan.id %}"
+       class="view-btn edit-btn"
+       title="Edit">
+        <i class="fas fa-pen"></i>
+    </a>
+
+    <!-- VIEW -->
+    <a href="{% url 'mtl_collection' item.loan.id %}"
+       class="view-btn"
+       title="View">
+        <i class="fas fa-eye"></i>
+    </a>
+
+    {% endif %}
+</td>
+
+
                 </tr>
                 {% endfor %}
             </tbody>

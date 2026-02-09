@@ -6,7 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{% block title %}Admin Dashboard{% endblock %}</title>
     
-    
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <link rel="stylesheet" href="{% static 'css/base.css' %}" />
     {% block extra_css %}{% endblock %}
     <style>
@@ -129,7 +131,7 @@ html, body {
             <li class="nav-item">
     <a href="{% url 'cash_withdrawals' %}" class="nav-link">
         <i class="fas fa-money-bill-wave"></i>
-        <span>💸 Cash Transfers</span>
+        <span> Cash Transfers</span>
     </a>
 </li>
             <!-- <li><a href="{% url 'addloan' %}">➕ Add Loan</a></li> -->

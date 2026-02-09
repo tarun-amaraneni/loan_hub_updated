@@ -146,6 +146,7 @@
     background-color: #f9f9f9;
 }
 
+
 /* ===== HISTORY TABLES ===== */
 #receiptsHistory, #paymentsHistory {
     width: 95%;
@@ -216,6 +217,36 @@ h3 {
     height: 28px;
 }
 
+
+
+/* Reduce space between date text and calendar icon */
+input[type="date"] {
+    padding-right: 6px;   /* default is usually 12–16px */
+}
+
+/* Chrome / Edge / Safari */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    margin-left: 2px;     /* pulls icon closer */
+    padding: 0;
+}
+
+/* Optional: make icon slightly smaller */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    transform: scale(0.9);
+}
+input[type="date"] {
+    padding-right: 4px;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    margin-left: 0;
+}
+/* Remove underline from action links */
+a.view-btn {
+    text-decoration: none;
+    display: inline-block;
+}
+
 </style>
 
 
@@ -265,7 +296,7 @@ h3 {
                     <td><input type="text" name="cash" class="editable" placeholder="Cash"></td>
                     <td><input type="text" name="bank1" class="editable" placeholder="Bank1"></td>
                     <td><input type="text" name="bank2" class="editable" placeholder="Bank2"></td>
-                    <td><button type="button" class="save-btn" id="addReceipt">Add Receipt</button></td>
+                    <td><button type="button" class="save-btn" id="addReceipt">Submit</button></td>
                 </tr>
             </tbody>
 
@@ -306,7 +337,7 @@ h3 {
         <td><input type="text" name="cash" class="editable" placeholder="Cash"></td>
         <td><input type="text" name="bank1" class="editable" placeholder="Bank1"></td>
         <td><input type="text" name="bank2" class="editable" placeholder="Bank2"></td>
-        <td><button type="button" class="save-btn" id="addPayment">Add Payment</button></td>
+        <td><button type="button" class="save-btn" id="addPayment">Submit</button></td>
     </tr>
 </tbody>
 

@@ -642,7 +642,7 @@ def add_user(request):
             try:
                 user_instance = form.save()
                 messages.success(request, "User added successfully!")
-                return redirect('loans')
+                return redirect('adduser')
 
             except Exception as e:
                 logger.error("Unexpected error in add_user view", exc_info=True)
