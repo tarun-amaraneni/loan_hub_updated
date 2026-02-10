@@ -11,30 +11,36 @@ from django.utils import timezone
 
 
 
+from django.db import transaction
+from django.db.models import Max
 import re
+
 
 def generate_unique_code(model_class, prefix, length=4):
     """
-    Safe sequential code generator.
-    Works with old LN codes + new prefixes.
+    Atomic + concurrency safe sequential generator.
+    Works safely with Gunicorn & PostgreSQL.
     """
 
-    last_code = (
-        model_class.objects
-        .filter(code__startswith=prefix)
-        .order_by('-code')
-        .values_list('code', flat=True)
-        .first()
-    )
+    with transaction.atomic():
 
-    if last_code:
-        match = re.search(r'(\d+)$', last_code)
-        last_number = int(match.group()) if match else 0
-        new_number = last_number + 1
-    else:
-        new_number = 1
+        # Lock rows with this prefix
+        last_code = (
+            model_class.objects
+            .select_for_update()
+            .filter(code__startswith=prefix)
+            .aggregate(max_code=Max("code"))
+        )["max_code"]
 
-    return f"{prefix}{new_number:0{length}d}"
+        if last_code:
+            match = re.search(r'(\d+)$', last_code)
+            last_number = int(match.group()) if match else 0
+            new_number = last_number + 1
+        else:
+            new_number = 1
+
+        return f"{prefix}{str(new_number).zfill(length)}"
+
 # ---------------- Models ----------------
 
 class Receipt(models.Model):
@@ -205,6 +211,20 @@ class Loan(models.Model):
 
         super().save(*args, **kwargs)  # Save first to get primary key
 
+        # ✅ Generate loan code safely (no signal)
+        if is_new and not self.code:
+            prefix = LOAN_CODE_PREFIX.get(self.type_of_loan, 'LN')
+
+            self.code = generate_unique_code(
+                Loan,
+                prefix,
+                length=4
+            )
+
+            super().save(update_fields=['code'])
+
+
+
         # -----------------------
         # 2️⃣ Backdated interest calculation (total at once)
         # -----------------------
@@ -242,7 +262,7 @@ class Loan(models.Model):
                 )
                 print(f"Loan {self.gen_no}: Total interest {total_interest} added for {days} days.")
 
-    def _str_(self):
+    def __str__(self):
         return self.name
     
     
@@ -363,19 +383,19 @@ LOAN_CODE_PREFIX = {
 
 
 
-@receiver(post_save, sender=Loan)
-def set_loan_code(sender, instance, created, **kwargs):
-    if created and not instance.code:
-        prefix = LOAN_CODE_PREFIX.get(instance.type_of_loan, 'LN')
+# @receiver(post_save, sender=Loan)
+# def set_loan_code(sender, instance, created, **kwargs):
+#     if created and not instance.code:
+#         prefix = LOAN_CODE_PREFIX.get(instance.type_of_loan, 'LN')
 
-        instance.code = generate_unique_code(
-            Loan,
-            prefix,
-            length=4
-        )
+#         instance.code = generate_unique_code(
+#             Loan,
+#             prefix,
+#             length=4
+#         )
 
-        # Avoid recursive save
-        Loan.objects.filter(pk=instance.pk).update(code=instance.code)
+#         # Avoid recursive save
+#         Loan.objects.filter(pk=instance.pk).update(code=instance.code)
         
 from django.db.models.signals import post_save
 from django.dispatch import receiver
